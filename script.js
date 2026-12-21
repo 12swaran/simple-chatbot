@@ -15,13 +15,20 @@ function addMessage(text, who) {
 
 async function getReply(text) {
   const contents = [...history, { role: "user", parts: [{ text }] }];
-  const res = await fetch("/api/chat", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ contents }),
-    signal: AbortSignal.timeout(30000)
-  });
-  const data = await res.json();
+  let res, data;
+  try {
+    res = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ contents }),
+      signal: AbortSignal.timeout(35000)
+    });
+    data = await res.json();
+  } catch (err) {
+    if (err.name === "TimeoutError") throw new Error("The reply took too long. Try again.");
+    // server.js always answers with JSON, so anything else means it isn't serving this page.
+    throw new Error("Not connected to the chatbot server. Run npm start, then open http://localhost:3000");
+  }
   if (!res.ok) throw new Error(res.status + ": " + (data.error?.message || "Request failed"));
   const parts = data.candidates?.[0]?.content?.parts || [];
   const reply = parts.map(p => p.text || "").join("") || "(no reply)";

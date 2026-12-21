@@ -36,7 +36,14 @@ const server = http.createServer(async (req, res) => {
           signal: AbortSignal.timeout(30000)
         }
       );
-      sendJson(reply.status, await reply.text());
+      const text = await reply.text();
+      try {
+        JSON.parse(text);
+        sendJson(reply.status, text);
+      } catch {
+        console.error("Non-JSON reply from Gemini:", reply.status, text.slice(0, 200));
+        sendJson(502, JSON.stringify({ error: { message: `Gemini request was blocked (status ${reply.status})` } }));
+      }
     } catch (err) {
       console.error(err);
       sendJson(502, JSON.stringify({ error: { message: "Could not reach Gemini" } }));
