@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simple Chatbot</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #eef1f5; display: flex; justify-content: center; padding: 20px; }
+    .box { width: 100%; max-width: 420px; background: #fff; border-radius: 12px; padding: 12px; }
+    #chat { height: 400px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+    .msg { padding: 8px 12px; border-radius: 12px; max-width: 80%; }
+    .user { align-self: flex-end; background: #2563eb; color: #fff; }
+    .bot { align-self: flex-start; background: #e5e7eb; }
+    form { display: flex; gap: 8px; margin-top: 12px; }
+    input { flex: 1; padding: 10px; }
+    button { padding: 10px 16px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div id="chat"></div>
+    <form id="form">
+      <input id="input" placeholder="Type a message..." autocomplete="off">
+      <button>Send</button>
+    </form>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
